@@ -1,0 +1,9 @@
+project_id = "pqcsxgtsjagfkqszuddk"
+
+[functions.razorpay-orders]
+# Razorpay supplies its own signature instead of a Supabase JWT.
+verify_jwt = false
+
+[functions.kitchen-checkout]
+# Public guest checkout verifies signatures before confirming payment.
+verify_jwt = false

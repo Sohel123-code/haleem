@@ -1,0 +1,130 @@
+:root {
+  --green:#103c30;
+  --orange:#bc431e;
+  --paper:#fbf9f4;
+  --line:#e6e0d5;
+  --muted:#686b60;
+  color:var(--green);
+  background:var(--paper);
+  font-family:"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+a,button {color:inherit; text-decoration:none; font:inherit; cursor:pointer; touch-action:manipulation}
+button {border:none; padding:0; background:none}
+button:disabled {cursor:default}
+:focus-visible {outline:3px solid #e99044; outline-offset:3px}
+svg {flex:none}
+img {display:block; object-fit:cover}
+h1,h2,.brand {font-family:Georgia,"Times New Roman",serif; letter-spacing:-.045em; line-height:1.06}
+h1 {font-size:clamp(34px,5vw,58px)}
+h2 {font-size:clamp(27px,3.3vw,38px)}
+h3 {font-size:clamp(17px,1.65vw,22px); line-height:1.2; letter-spacing:-.035em}
+p,small,footer,.toolbar {color:var(--muted); line-height:1.5}
+.wrap {width:min(1120px,92%); margin-inline:auto}
+.spread,.section-title,.buy {display:flex; justify-content:space-between; align-items:center; gap:10px}
+.brand,.back,.nav-link,.primary,.detail,.order-help,.diet,.kicker,.tick,.close {display:inline-flex; align-items:center; justify-content:center; gap:9px}
+header .wrap {height:88px}
+.brand {font-size:32px; font-weight:bold}
+.brand svg,.detail,.back:hover {color:var(--orange)}
+.nav-link,.detail,.back {font-size:14px; font-weight:650; min-height:44px}
+.nav-link {border:1px solid var(--line); padding:0 18px; border-radius:32px; background:white}
+.nav-link svg {transform:rotate(90deg)}
+.hero {
+  background:linear-gradient(90deg,#001f18a8,transparent 65%),url('/hero.jpg') center/cover;
+  border-radius:24px;
+  color:#fff9ed;
+  padding:clamp(25px,5vw,70px);
+  min-height:clamp(265px,29vw,345px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+.kicker {font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.18em; color:#ffd795; margin-bottom:18px}
+.kicker::before {content:""; width:32px; height:2px; background:currentColor}
+.hero h1 {font-size:clamp(44px,5.65vw,76px); font-weight:500; line-height:1.02}
+.hero em {color:#ffdb98}
+.section-title {margin:36px 0 21px; scroll-margin:18px}
+.section-title span {color:var(--muted); font-size:14px}
+.menu,.orders {display:grid; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.dish,.panel,dialog {border:1px solid var(--line); background:white; border-radius:20px; box-shadow:0 4px 12px #462b0805}
+.dish {position:relative; padding:14px; display:grid; grid-template-columns:39% 1fr; gap:22px; min-width:0}
+.dish img {width:100%; height:100%; aspect-ratio:1; border-radius:13px; min-height:0}
+.dish-info {display:flex; flex-direction:column; align-items:flex-start; padding:7px 8px 0 0}
+.diet {color:#874126; font-size:11px; font-weight:600; gap:6px; margin-bottom:9px}
+.diet i {display:grid; place-items:center; border:1px solid currentColor; border-radius:2px; width:13px; height:13px}
+.diet i::before {content:""; border-bottom:6px solid currentColor; border-inline:3px solid transparent}
+.dish p {font-size:14px; margin:7px 0 8px}
+.buy {width:100%; margin-top:auto}
+.buy strong {font-size:21px; letter-spacing:-.035em}
+.detail {gap:5px}
+.detail::after {content:""; position:absolute; inset:0; border-radius:20px}
+.dish:hover {border-color:#dba88c}
+footer {font-size:13px; padding:22px 0 calc(115px + env(safe-area-inset-bottom))}
+.dock {position:fixed; bottom:0; inset-inline:0; padding:15px 0 calc(15px + env(safe-area-inset-bottom)); background:white; border-top:1px solid var(--line); box-shadow:0 -6px 20px #2a211108}
+.order-help {gap:14px}
+.order-help p {font-size:14px}
+.primary {background:var(--orange); color:white; border-radius:14px; min-height:54px; font-weight:700; padding:0 26px}
+.primary:hover:enabled,a.primary:hover {background:#a03814}
+.primary:disabled {background:#4a6156; color:#fff}
+dialog {padding:0; width:min(420px,92%); color:inherit; overflow:auto; max-height:92svh}
+dialog::backdrop {background:#071912a8}
+dialog img {width:100%; height:min(40svh,310px)}
+.dialog-copy {padding:24px}
+.dialog-copy h2 {font-size:26px}
+.dialog-copy p {margin:12px 0 22px}
+.dialog-copy .primary,.login .primary {width:100%}
+.close {position:absolute; top:12px; right:12px; width:44px; height:44px; background:white; border-radius:50%}
+.page {padding:28px 0}
+.panel {padding:26px; overflow-wrap:anywhere}
+.login,.empty {max-width:450px; margin:8svh auto; text-align:center}
+.login h1 {font-size:36px}
+.login p,.empty p {margin-top:16px}
+.login label {display:block; text-align:left; margin:20px 0 14px; font-weight:600}
+input {width:100%; border:1px solid #babdb4; border-radius:10px; padding:13px; font:inherit; font-weight:400; margin-top:7px}
+.toolbar {margin:15px 0; font-size:14px}
+.badge {background:#e0f3de; color:#125830; padding:5px 11px; border-radius:24px; font-weight:700; font-size:13px}
+.orders h3 {margin:16px 0 5px}
+.orders a,[role=alert] {color:var(--orange)}
+.order-items {padding:14px 0; margin:14px 0; border-block:1px solid var(--line); line-height:1.6}
+@media(max-width:980px) {
+  .menu {grid-template-columns:1fr; gap:14px}
+  .dish {grid-template-columns:min(32%,175px) 1fr}
+  .hero {min-height:240px}
+}
+@media(max-width:700px) {
+  header .wrap {height:70px}
+  .brand {font-size:25px; gap:6px}
+  .brand span span {display:block; font:700 12px/1.3 "Segoe UI",Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap}
+  .nav-link,footer .back {flex-shrink:0}
+  .brand svg {width:33px}
+  .nav-link {font-size:13px; padding:0 12px; gap:6px; background:none; border:0}
+  .hero {min-height:clamp(170px,46vw,234px); padding:5%; border-radius:17px; background-position:55% center}
+  .hero h1 {font-size:clamp(28px,7.7vw,47px); text-shadow:0 1px 12px #061d14}
+  .kicker {font-size:clamp(9px,2.3vw,12px); letter-spacing:.11em; margin-bottom:11px}
+  .kicker::before {width:16px}
+  .section-title {margin:24px 0 14px}
+  .section-title span {font-size:12px}
+  .dish {grid-template-columns:35% minmax(0,1fr); padding:10px; gap:13px; border-radius:16px}
+  .dish img {border-radius:11px}
+  .dish-info {padding:3px 1px 0 0}
+  .diet {margin-bottom:5px; font-size:10px}
+  .dish p {font-size:13px; line-height:1.35; margin:5px 0 0}
+  .buy strong {font-size:18px}
+  .detail {font-size:13px}
+  .dock {padding:11px 0 calc(11px + env(safe-area-inset-bottom))}
+  .order-help {display:none}
+  .primary {width:100%; font-size:15px}
+  .orders {grid-template-columns:1fr}
+  .panel {padding:19px}
+  footer {padding-top:12px}
+}
+@media(max-width:370px) {
+  .dish {gap:10px; grid-template-columns:31% minmax(0,1fr)}
+  .dish h3 {font-size:16px}
+  .hero {background-position:53% center}
+  .nav-link {padding:0 4px}
+  .brand {font-size:23px}
+}
