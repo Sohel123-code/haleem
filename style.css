@@ -86,6 +86,31 @@ dialog img {width:100%; height:min(40svh,310px)}
 input {width:100%; border:1px solid #babdb4; border-radius:10px; padding:13px; font:inherit; font-weight:400; margin-top:7px}
 .toolbar {margin:15px 0; font-size:14px}
 .badge {background:#e0f3de; color:#125830; padding:5px 11px; border-radius:24px; font-weight:700; font-size:13px}
+.account-actions {display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap; margin-top:12px}
+.account-actions .primary {min-height:50px; min-width:150px; justify-content:center}
+.page.accounts {max-width:760px; margin:auto; padding:16px 0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.accounts h1 {margin:0; font-size:clamp(26px,6vw,36px)}
+.accounts .back {flex-shrink:0}
+.sales-summary {background:#49251b; color:white; padding:8px 20px 18px; border-radius:20px; margin:12px 0}
+.sales-summary .back {color:#ffdbc1; text-decoration:underline; text-underline-offset:4px}
+.sales-amount {font-size:clamp(36px,10vw,48px); font-weight:750; line-height:1.15; letter-spacing:-.03em}
+.sales-date {display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-top:12px; font-size:14px; color:#ffdbc1}
+.accounts .orders {gap:12px}
+.accounts .panel {padding:16px}
+.accounts small {display:block; margin-top:2px}
+.accounts .panel .spread > strong,.sales-total strong {font-size:20px}
+.sales-counter {display:grid; grid-template-columns:1fr minmax(64px,1.2fr) 1fr; align-items:center; margin-top:12px}
+.sales-counter output {font-size:24px; font-weight:700; text-align:center}
+.sales-counter button {min-height:54px; border-radius:14px; font-size:28px; font-weight:600; color:#a53914; background:#fcf1e8}
+.sales-counter button:last-child {background:var(--orange); color:white}
+.sales-counter button:disabled {opacity:.45}
+.sales-counter button:active:not(:disabled) {filter:brightness(.88)}
+.sales-total {margin-top:16px; padding:16px 4px; border-top:1px solid var(--line)}
+@media (max-width:680px) {
+  .account-actions {display:grid; gap:0}
+  .account-actions .primary {width:100%}
+  .accounts .orders {grid-template-columns:minmax(0,1fr)}
+}
 .orders h3 {margin:16px 0 5px}
 .orders a,[role=alert] {color:var(--orange)}
 .order-items {padding:14px 0; margin:14px 0; border-block:1px solid var(--line); line-height:1.6}

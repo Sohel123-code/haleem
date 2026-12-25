@@ -5,7 +5,7 @@ Run `npm run dev` in `haleem/`. Build with `npm run build` and serve `dist/` at 
 ## Connect Supabase
 
 1. Connect the project MCP server to `pqcsxgtsjagfkqszuddk`. Apply [the database migration](supabase/migrations/202612200001_haleem_orders.sql) once.
-2. In Supabase Auth, ensure the verified account `mdsohel46940@gmail.com` exists and allow the exact site URL ending in `/?admin` for magic links. Kitchen login only emails existing accounts. Database policies restrict order reads to this verified email.
+2. In Supabase Auth, keep the verified account `mdsohel46940@gmail.com` and enable email/password login. In URL Configuration set the Site URL to `https://sultanas-kitchen.vercel.app` and allow `https://sultanas-kitchen.vercel.app/?admin` for password recovery. In a signed-in kitchen dashboard choose **Set or change password**. Otherwise use **Set or reset password** on the login page and follow the email link. Database policies restrict order reads to the verified admin.
 3. Copy `.env.example` to `.env.local`. Set `VITE_SUPABASE_PUBLISHABLE_KEY` to the project's public `sb_publishable_` key. Keep checkout off.
 4. Deploy the `razorpay-orders` Edge Function with the supplied [function configuration](supabase/config.toml). Its public endpoint authenticates requests with a [Razorpay webhook signature](https://razorpay.com/docs/webhooks/validate-test/). Set `RAZORPAY_WEBHOOK_SECRET` in Supabase Edge Function secrets. Never put it or the service role key in frontend variables.
 
